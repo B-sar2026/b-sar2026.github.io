@@ -61,15 +61,19 @@ if (track && slides.length > 0) {
     resetTimer();
   }
 
-  nextBtn.addEventListener('click', () => {
-    nextSlide();
-    resetTimer();
-  });
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetTimer();
+    });
+  }
 
-  prevBtn.addEventListener('click', () => {
-    prevSlide();
-    resetTimer();
-  });
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetTimer();
+    });
+  }
 
   function startTimer() {
     autoSlideInterval = setInterval(nextSlide, slideIntervalTime);
@@ -89,4 +93,52 @@ if (track && slides.length > 0) {
     sliderContainer.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
     sliderContainer.addEventListener('mouseleave', startTimer);
   }
+}
+
+// Taalkeuze popup functionaliteit
+const langModal = document.getElementById('langModal');
+const langButtons = document.querySelectorAll('.lang-btn');
+
+if (langModal && langButtons.length > 0) {
+  const savedLang = localStorage.getItem('bsar_language');
+
+  if (!savedLang) {
+    langModal.classList.add('show');
+    langModal.setAttribute('aria-hidden', 'false');
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosenLang = btn.getAttribute('data-lang');
+      localStorage.setItem('bsar_language', chosenLang);
+
+      if (chosenLang === 'nl') {
+        langModal.classList.remove('show');
+        langModal.setAttribute('aria-hidden', 'true');
+      } else if (chosenLang === 'fr') {
+        window.location.href = 'fr/index.html';
+      } else if (chosenLang === 'en') {
+        window.location.href = 'en/index.html';
+      }
+    });
+  });
+}
+
+// Bel-dropdown op homepagina
+const contactWrap = document.getElementById('contactDropdownWrap');
+const contactBtn = document.getElementById('contactDropdownBtn');
+
+if (contactWrap && contactBtn) {
+  contactBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = contactWrap.classList.toggle('open');
+    contactBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#contactDropdownWrap')) {
+      contactWrap.classList.remove('open');
+      contactBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
 }

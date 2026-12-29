@@ -60,12 +60,6 @@ h1, h2, h3 {
   align-items: center;
   gap: 0.6em;
 }
-.eyebrow::before {
-  content: "";
-  width: 1.4em;
-  height: 1px;
-  background: var(--color-yellow);
-}
 
 /* ===========================================================
    HEADER / NAV
@@ -1020,4 +1014,98 @@ footer.site-footer {
 
 #vermiste-dieren svg {
   transition: transform 0.2s ease;
+}
+
+/* ===========================================================
+   TAALKEUZE POPUP
+   =========================================================== */
+.lang-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+
+.lang-modal.show {
+  display: flex;
+}
+
+.lang-modal-box {
+  background: var(--color-black);
+  border: 1px solid var(--color-steel);
+  border-top: 3px solid var(--color-red);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.lang-modal-logo {
+  width: 175px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+
+.lang-modal-box h2 {
+  font-size: 1.6rem;
+  margin: 0.7rem 0 0.5rem;
+  color: var(--color-bone);
+}
+
+.lang-modal-box p {
+  color: var(--color-bone-dim);
+  font-size: 0.92rem;
+  margin-bottom: 1.8rem;
+}
+
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-steel);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  color: var(--color-bone);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.lang-btn:hover {
+  border-color: var(--color-red);
+  background: var(--color-panel);
+  transform: translateY(-1px);
+}
+
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-yellow);
+  background: rgba(201, 146, 0, 0.14);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius);
+}
+
+.lang-name {
+  font-weight: 600;
+  font-size: 1rem;
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 1rem;
 }
