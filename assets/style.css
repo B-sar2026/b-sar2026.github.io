@@ -21,7 +21,11 @@
   --content-width: 1280px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html { scroll-behavior: smooth; }
 
@@ -60,12 +64,6 @@ h1, h2, h3 {
   align-items: center;
   gap: 0.6em;
 }
-.eyebrow::before {
-  content: "";
-  width: 1.4em;
-  height: 1px;
-  background: var(--color-yellow);
-}
 
 /* ===========================================================
    HEADER / NAV
@@ -84,6 +82,7 @@ header.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 1.1rem 1.75rem;
   max-width: var(--content-width);
   margin: 0 auto;
@@ -93,6 +92,7 @@ header.site-header {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  flex-shrink: 0;
   font-family: var(--font-display);
   font-size: 1.15rem;
   letter-spacing: 0.04em;
@@ -140,9 +140,12 @@ header.site-header {
 
 nav.main-nav {
   display: flex;
-  gap: 1.4rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1.1rem;
+  min-width: 0;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -151,12 +154,68 @@ nav.main-nav a {
   color: var(--color-bone-dim);
   padding: 0.4rem 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 0.2s, border-color 0.2s;
 }
 nav.main-nav a:hover,
-nav.main-nav a.active {
+nav.main-nav a.active,
+nav.main-nav a[aria-current="page"] {
   color: var(--color-bone);
-  border-color: var(--color-yellow);
+  border-bottom-color: var(--color-yellow);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-steel);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-charcoal);
+  text-decoration: none;
+}
+
+.lang-switcher .lang-switch-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.65rem;
+  border: none;
+  border-right: 1px solid var(--color-steel);
+  border-bottom: none;
+  background: transparent;
+  color: var(--color-bone-dim);
+  cursor: pointer;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-switcher .lang-switch-btn:last-child {
+  border-right: none;
+}
+
+.lang-switcher .lang-switch-btn:hover {
+  background: var(--color-panel);
+  color: var(--color-bone);
+}
+
+.lang-switcher .lang-switch-btn.active {
+  background: var(--color-red);
+  color: #ffffff;
+}
+
+.lang-switcher .lang-switch-btn:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: -2px;
 }
 
 .nav-toggle { display: none; }
@@ -199,9 +258,8 @@ nav.main-nav a.active {
   gap: 1.5rem;
 }
 .hero-logo img {
-  width: 220px;
+  width: 100%;
   height: auto;
-  flex-shrink: 0;
 }
 .hero-brand-block {
   display: flex;
@@ -226,10 +284,6 @@ nav.main-nav a.active {
   text-transform: uppercase;
   color: var(--color-bone-dim);
   margin-top: 0.4rem;
-}
-.hero-logo img {
-  width: 100%;
-  height: auto;
 }
 @media (max-width: 860px) {
   .hero-layout {
@@ -684,17 +738,64 @@ section:last-of-type { border-bottom: none; }
 
 /* contact / cta band */
 .cta-band {
-  background: var(--color-panel);
-  border: 1px solid var(--color-steel);
-  border-radius: var(--radius);
-  padding: 3rem;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
+  background: var(--color-panel);
+  border: 1px solid var(--color-steel);
+  border-radius: var(--radius);
+  padding: 2.5rem 3rem;
 }
 .cta-band h2 { font-size: 1.7rem; max-width: 420px; }
+
+.cta-band-left h2 {
+  margin-bottom: 1.2rem;
+}
+
+.cta-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cta-socials-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+}
+
+.cta-socials-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: 24px;
+}
+
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.85;
+}
+
+.social-icon-btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.social-icon-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+  opacity: 1;
+}
 
 /* ===========================================================
    FOOTER
@@ -733,6 +834,184 @@ footer.site-footer {
 .page-header p { color: var(--color-bone-dim); max-width: 560px; margin-top: 1rem; }
 
 /* ===========================================================
+   BETA BANNER & CTA NUMBERS
+   =========================================================== */
+.beta-banner {
+  background: #1a1a1a;
+  color: #e9e5d8;
+  text-align: center;
+  padding: 0.55rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.beta-banner span {
+  color: var(--color-yellow);
+  margin-right: 0.6em;
+}
+
+.cta-numbers {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.cta-number-item {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+}
+.cta-number-item .cta-num-name {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+  margin-bottom: 0.2rem;
+}
+.cta-number-item a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-red);
+  text-decoration: none;
+}
+.cta-number-item a:hover { text-decoration: underline; }
+
+/* ===========================================================
+   HOVER EN KLIK EFFECTEN VOOR VERMISTE DIEREN LINKS
+   =========================================================== */
+#vermiste-dieren a {
+  color: var(--color-red);
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+#vermiste-dieren a:hover {
+  color: #a00c24;
+  transform: translateY(-1px);
+}
+
+#vermiste-dieren a:hover svg {
+  transform: translate(2px, -2px);
+  transition: transform 0.2s ease;
+}
+
+#vermiste-dieren a:active {
+  transform: translateY(1px);
+}
+
+#vermiste-dieren svg {
+  transition: transform 0.2s ease;
+}
+
+/* ===========================================================
+   TAALKEUZE POPUP
+   =========================================================== */
+.lang-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+
+.lang-modal.show {
+  display: flex;
+}
+
+.lang-modal-box {
+  background: var(--color-black);
+  border: 1px solid var(--color-steel);
+  border-top: 3px solid var(--color-red);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.lang-modal-logo {
+  width: 175px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+
+.lang-modal-box h2 {
+  font-size: 1.6rem;
+  margin: 0.7rem 0 0.5rem;
+  color: var(--color-bone);
+}
+
+.lang-modal-box p {
+  color: var(--color-bone-dim);
+  font-size: 0.92rem;
+  margin-bottom: 1.8rem;
+}
+
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-steel);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  color: var(--color-bone);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.lang-btn:hover {
+  border-color: var(--color-red);
+  background: var(--color-panel);
+  transform: translateY(-1px);
+}
+
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-yellow);
+  background: rgba(201, 146, 0, 0.14);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius);
+}
+
+.lang-name {
+  font-weight: 600;
+  font-size: 1rem;
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 1rem;
+}
+
+/* ===========================================================
+   RESPONSIVE - COMPACTE DESKTOP / TABLET (max 1180px)
+   =========================================================== */
+@media (max-width: 1180px) {
+  nav.main-nav {
+    gap: 0.85rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* ===========================================================
    RESPONSIVE - TABLET (max 860px)
    =========================================================== */
 @media (max-width: 860px) {
@@ -754,16 +1033,32 @@ footer.site-footer {
   .cta-row { justify-content: center; }
   .status-strip { margin: 0 auto; }
   .eyebrow { justify-content: center; }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    gap: 1.8rem;
+  }
+
+  .cta-band-right {
+    width: 100%;
+  }
+
+  .cta-band-right .btn {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* ===========================================================
    RESPONSIVE - MOBILE (max 640px)
    =========================================================== */
 @media (max-width: 640px) {
-
   nav.main-nav {
     display: none;
     flex-direction: column;
+    flex-wrap: nowrap;
     gap: 0;
     position: absolute;
     top: 100%;
@@ -777,15 +1072,19 @@ footer.site-footer {
   }
   nav.main-nav.open { display: flex; }
   nav.main-nav a {
+    white-space: normal;
     padding: 0.9rem 1.75rem;
     border-bottom: 1px solid var(--color-steel);
     border-left: none;
   }
   nav.main-nav a:last-child { border-bottom: none; }
-  nav.main-nav a.active { border-bottom-color: var(--color-steel); color: var(--color-bone); }
+  nav.main-nav a.active,
+  nav.main-nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--color-yellow);
+    color: var(--color-bone);
+  }
   nav.main-nav a.active::after {
-    content: "";
-    display: block;
+    content: none;
   }
 
   .nav-toggle {
@@ -809,12 +1108,19 @@ footer.site-footer {
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
   .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  header.site-header { position: relative; }
-
   .brand-logo { height: 48px; }
   .brand-title { font-size: 1rem; }
   .brand-sub { display: none; }
   .nav-bar { padding: 0.8rem 1.2rem; }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  .lang-switcher .lang-switch-btn {
+    padding: 0.38rem 0.5rem;
+    font-size: 0.68rem;
+  }
 
   .hero { padding: 2.5rem 0 3rem; }
   .hero-layout {
@@ -866,158 +1172,4 @@ footer.site-footer {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
   .nav-toggle span { transition: none; }
-}
-
-/* ===========================================================
-   BETA BANNER & CTA NUMBERS
-   =========================================================== */
-.beta-banner {
-  background: #1a1a1a;
-  color: #e9e5d8;
-  text-align: center;
-  padding: 0.55rem 1.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.beta-banner span {
-  color: var(--color-yellow);
-  margin-right: 0.6em;
-}
-
-.cta-numbers {
-  display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-top: 1.2rem;
-}
-.cta-number-item {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-mono);
-}
-.cta-number-item .cta-num-name {
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-bone-dim);
-  margin-bottom: 0.2rem;
-}
-.cta-number-item a {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-red);
-  text-decoration: none;
-}
-.cta-number-item a:hover { text-decoration: underline; }
-
-/* ===========================================================
-   CTA BAND & SOCIAL MEDIA UITLIJNING
-   =========================================================== */
-.cta-band {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  background: var(--color-panel);
-  border: 1px solid var(--color-steel);
-  border-radius: var(--radius);
-  padding: 2.5rem 3rem;
-}
-
-.cta-band-left h2 {
-  margin-bottom: 1.2rem;
-}
-
-.cta-socials {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.cta-socials-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-bone-dim);
-}
-
-.cta-socials-icons {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  height: 24px;
-}
-
-.social-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  opacity: 0.85;
-}
-
-.social-icon-btn img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  display: block;
-}
-
-.social-icon-btn:hover {
-  transform: translateY(-2px) scale(1.08);
-  opacity: 1;
-}
-
-/* Responsive mobiel */
-@media (max-width: 860px) {
-  .cta-band {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 2rem;
-    gap: 1.8rem;
-  }
-
-  .cta-band-right {
-    width: 100%;
-  }
-
-  .cta-band-right .btn {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-/* ===========================================================
-   HOVER EN KLIK EFFECTEN VOOR VERMISTE DIEREN LINKS
-   =========================================================== */
-#vermiste-dieren a {
-  color: var(--color-red);
-  text-decoration: underline;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: color 0.2s ease, transform 0.15s ease;
-}
-
-#vermiste-dieren a:hover {
-  color: #a00c24; /* Iets donkerdere rode tint bij hover */
-  transform: translateY(-1px); /* Subtiel lift-effect zoals de knoppen */
-}
-
-#vermiste-dieren a:hover svg {
-  transform: translate(2px, -2px); /* Laat het pijltje subtiel naar rechts-boven bewegen */
-  transition: transform 0.2s ease;
-}
-
-#vermiste-dieren a:active {
-  transform: translateY(1px); /* Klik-effect */
-}
-
-#vermiste-dieren svg {
-  transition: transform 0.2s ease;
 }

@@ -16,7 +16,28 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<!--comment to get the pqge to deploy -->
+<!-- Taalkeuze Popup -->
+<div id="langModal" class="lang-modal" aria-hidden="true">
+  <div class="lang-modal-box">
+    <img src="assets/Logo/B-SARLOGO-KLEUR.png" alt="B-SAR Logo" class="lang-modal-logo">
+    <span class="eyebrow">Welkom / Bienvenue / Welcome</span>
+    <h2>Kies je taal / Choisissez votre langue / Choose your language</h2>
+    <div class="lang-options">
+      <button type="button" class="lang-btn" data-lang="nl">
+        <span class="lang-code">NL</span>
+        <span class="lang-name">Nederlands</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="fr">
+        <span class="lang-code">FR</span>
+        <span class="lang-name">Français</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="en">
+        <span class="lang-code">EN</span>
+        <span class="lang-name">English</span>
+      </button>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="nav-bar">
     <a href="index.html" class="brand">
@@ -36,9 +57,16 @@
       <a href="sponsors.html">Sponsors</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu openen">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <div class="lang-switcher" role="group" aria-label="Taal / Langue / Language">
+        <button type="button" class="lang-switch-btn" data-lang="nl">NL</button>
+        <button type="button" class="lang-switch-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-switch-btn" data-lang="en">EN</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu openen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -57,8 +85,8 @@
           </p>
           <div class="cta-row">
             <!-- Knop 1: Vermiste persoon melden (Belknop met dropdown) -->
-            <div class="btn-contact-wrap">
-              <button class="btn btn-contact" onclick="this.parentElement.classList.toggle('open')">
+            <div class="btn-contact-wrap" id="contactDropdownWrap">
+              <button type="button" class="btn btn-contact" id="contactDropdownBtn" aria-expanded="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="white" style="vertical-align:middle;margin-right:0.5em"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
                 Vermiste persoon melden
               </button>
@@ -74,7 +102,7 @@
                 </a>
               </div>
             </div>
-            
+
             <!-- Knop 2: Vermist huisdier? (Scrollt naar de info-sectie) -->
             <a href="#vermiste-dieren" class="btn btn-outline">Vermist huisdier?</a>
           </div>
@@ -178,7 +206,7 @@
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-        
+
         <!-- Kolom 1: Officiële databanken -->
         <div style="background: var(--color-charcoal); border: 1px solid var(--color-steel); padding: 2rem; border-radius: var(--radius);">
           <h3 style="font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--color-bone);">1. Officiële databanken</h3>
@@ -187,21 +215,21 @@
           </p>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-family: var(--font-mono); font-size: 0.82rem;">
             <li style="border-bottom: 1px solid var(--color-steel); padding-bottom: 0.5rem;">
-              <a href="https://www.dogid.be" target="_blank" rel="noopener" style="color: var(--color-red); text-decoration: underline; display: inline-flex; items-center; gap: 0.3rem;">
+              <a href="https://www.dogid.be" target="_blank" rel="noopener noreferrer">
                 <strong style="color: var(--color-bone);">DogID</strong>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
               <span style="display: block; color: var(--color-bone-dim); font-family: var(--font-body); font-size: 0.85rem;">De officiële databank voor honden in België.</span>
             </li>
             <li style="border-bottom: 1px solid var(--color-steel); padding-bottom: 0.5rem;">
-              <a href="https://www.catid.be" target="_blank" rel="noopener" style="color: var(--color-red); text-decoration: underline; display: inline-flex; items-center; gap: 0.3rem;">
+              <a href="https://www.catid.be" target="_blank" rel="noopener noreferrer">
                 <strong style="color: var(--color-bone);">CatID</strong>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
               <span style="display: block; color: var(--color-bone-dim); font-family: var(--font-body); font-size: 0.85rem;">De officiële databank voor katten in België.</span>
             </li>
             <li>
-              <a href="https://petbase.eu" target="_blank" rel="noopener" style="color: var(--color-red); text-decoration: underline; display: inline-flex; items-center; gap: 0.3rem;">
+              <a href="https://petbase.eu" target="_blank" rel="noopener noreferrer">
                 <strong style="color: var(--color-bone);">PetBase / IDchips</strong>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
@@ -237,14 +265,14 @@
           </p>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.88rem; color: var(--color-bone-dim);">
             <li style="border-bottom: 1px solid var(--color-steel); padding-bottom: 0.5rem;">
-              <a href="https://www.binnenbeest.be" target="_blank" rel="noopener" style="color: var(--color-red); text-decoration: underline; display: inline-flex; items-center; gap: 0.3rem;">
+              <a href="https://www.binnenbeest.be" target="_blank" rel="noopener noreferrer">
                 <strong style="color: var(--color-bone);">Binnenbeest.be</strong>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
               <span style="display: block; font-size: 0.85rem;">Intensief gebruikt platform voor vermiste en gevonden dieren in België.</span>
             </li>
             <li style="border-bottom: 1px solid var(--color-steel); padding-bottom: 0.5rem;">
-              <a href="https://www.amivedi.nl" target="_blank" rel="noopener" style="color: var(--color-red); text-decoration: underline; display: inline-flex; items-center; gap: 0.3rem;">
+              <a href="https://www.amivedi.nl" target="_blank" rel="noopener noreferrer">
                 <strong style="color: var(--color-bone);">Amivedi</strong>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
@@ -264,49 +292,49 @@
     </div>
   </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="cta-band">
-      
-      <!-- Linkerkant: Titel & Telefoonnummers -->
-      <div class="cta-band-left">
-        <h2>Contact</h2>
-        <div class="cta-numbers">
-          <div class="cta-number-item">
-            <span class="cta-num-name">Didier</span>
-            <a href="tel:+32472543208">+32 472 54 32 08</a>
-          </div>
-          <div class="cta-number-item">
-            <span class="cta-num-name">Freddy</span>
-            <a href="tel:+32475665372">+32 475 66 53 72</a>
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+
+        <!-- Linkerkant: Titel & Telefoonnummers -->
+        <div class="cta-band-left">
+          <h2>Contact</h2>
+          <div class="cta-numbers">
+            <div class="cta-number-item">
+              <span class="cta-num-name">Didier</span>
+              <a href="tel:+32472543208">+32 472 54 32 08</a>
+            </div>
+            <div class="cta-number-item">
+              <span class="cta-num-name">Freddy</span>
+              <a href="tel:+32475665372">+32 475 66 53 72</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Midden: Social Media -->
-      <div class="cta-socials">
-        <span class="cta-socials-label">Volg ons</span>
-        <div class="cta-socials-icons">
-          <a href="https://www.facebook.com/profile.php?id=61591280765750" target="_blank" rel="noopener noreferrer" title="Facebook" class="social-icon-btn">
-            <img src="assets/SocialmediaLogo/facebook.png" alt="Facebook">
-          </a>
-          <a href="https://www.instagram.com/bsar.reddingshonden/" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-icon-btn">
-            <img src="assets/SocialmediaLogo/Insta.png" alt="Instagram">
-          </a>
-          <a href="https://www.tiktok.com/@bsar2026" target="_blank" rel="noopener noreferrer" title="TikTok" class="social-icon-btn">
-            <img src="assets/SocialmediaLogo/Tiktok.png" alt="TikTok">
-          </a>
+        <!-- Midden: Social Media -->
+        <div class="cta-socials">
+          <span class="cta-socials-label">Volg ons</span>
+          <div class="cta-socials-icons">
+            <a href="https://www.facebook.com/profile.php?id=61591280765750" target="_blank" rel="noopener noreferrer" title="Facebook" class="social-icon-btn">
+              <img src="assets/SocialmediaLogo/facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/bsar.reddingshonden/" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-icon-btn">
+              <img src="assets/SocialmediaLogo/Insta.png" alt="Instagram">
+            </a>
+            <a href="https://www.tiktok.com/@bsar2026" target="_blank" rel="noopener noreferrer" title="TikTok" class="social-icon-btn">
+              <img src="assets/SocialmediaLogo/Tiktok.png" alt="TikTok">
+            </a>
+          </div>
         </div>
-      </div>
 
-      <!-- Rechterkant: Knop -->
-      <div class="cta-band-right">
-        <a href="mailto:bsar.reddingshonden@outlook.com" class="btn btn-primary">Stuur ons een bericht</a>
-      </div>
+        <!-- Rechterkant: Knop -->
+        <div class="cta-band-right">
+          <a href="mailto:bsar.reddingshonden@outlook.com" class="btn btn-primary">Stuur ons een bericht</a>
+        </div>
 
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
 </main>
 
@@ -326,19 +354,6 @@
   </div>
 </footer>
 
-<script>
-const toggle = document.getElementById('navToggle');
-const nav = document.querySelector('nav.main-nav');
-toggle.addEventListener('click', () => {
-  toggle.classList.toggle('open');
-  nav.classList.toggle('open');
-});
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('header')) {
-    toggle.classList.remove('open');
-    nav.classList.remove('open');
-  }
-});
-</script>
+<script src="assets/script.js"></script>
 </body>
 </html>
